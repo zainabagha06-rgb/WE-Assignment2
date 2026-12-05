@@ -25,18 +25,18 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/users_test_db
 
     steps:
-      # Download code
+      # Downloading code
       - uses: actions/checkout@v4
 
-      # Install Node.js
+      # Installing Node.js
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # Install dependencies
+      # Installing dependencies
       - run: npm install
 
       - run: psql "$DATABASE_URL" -c "CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL);"
 
-      # Run the tests
+      # Runing the tests
       - run: npm test
